@@ -1,8 +1,9 @@
 ---
 title: "Wiki Dashboard"
 tldr: "Dataview dashboard for browsing wiki stats and recent activity"
-date_created: {{date}}
-date_modified: {{date}}
+date_created: 2026-05-11
+date_modified: 2026-05-11
+type: meta
 explored: false
 confidence: medium
 ---
@@ -16,7 +17,7 @@ confidence: medium
 ```dataview
 TABLE tldr, confidence, explored
 FROM "wiki"
-WHERE type
+WHERE type AND type != "meta"
 SORT date_modified DESC
 LIMIT 20
 ```
@@ -26,7 +27,7 @@ LIMIT 20
 ```dataview
 TABLE tldr, type, confidence
 FROM "wiki"
-WHERE explored = false AND type
+WHERE explored = false AND type AND type != "meta"
 SORT date_modified DESC
 ```
 
@@ -35,7 +36,7 @@ SORT date_modified DESC
 ```dataview
 TABLE length(rows) AS Count
 FROM "wiki"
-WHERE type
+WHERE type AND type != "meta"
 GROUP BY type
 SORT length(rows) DESC
 ```
@@ -45,7 +46,7 @@ SORT length(rows) DESC
 ```dataview
 TABLE tldr, type
 FROM "wiki"
-WHERE confidence = "low" OR confidence = "uncertain"
+WHERE (confidence = "low" OR confidence = "uncertain") AND type != "meta"
 SORT date_modified DESC
 ```
 
@@ -63,6 +64,6 @@ LIMIT 15
 ```dataview
 TABLE tldr, type, date_modified
 FROM "wiki"
-WHERE type AND date_modified < date(today) - dur(6 months)
+WHERE type AND type != "meta" AND date_modified < date(today) - dur(6 months)
 SORT date_modified ASC
 ```

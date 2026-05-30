@@ -2,6 +2,7 @@ filters:
   and:
     - file.ext == "md"
     - file.path.startsWith("wiki/")
+    - file.frontmatter.type != "meta"
 formulas:
   days_since_modified: date(today()) - date(file.frontmatter.date_modified)
 properties:
